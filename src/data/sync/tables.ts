@@ -6,24 +6,24 @@ import type { SyncKind } from '../../domain/sync-merge';
  * new table cannot be forgotten.
  */
 export const SYNC_TABLES = {
-  // Editable: the most recent version wins (domain/sync-merge.ts).
-  settings: 'editable',
-  staff: 'editable',
-  suppliers: 'editable',
-  customers: 'editable',
-  products: 'editable',
-  // Facts: written once; only steps forward (voided, confirmed).
-  purchases: 'fact',
-  sales: 'fact',
-  creditPayments: 'fact',
-  returns: 'fact',
-  supplierPayments: 'fact',
-  expenses: 'fact',
-  cashCloses: 'fact',
-  inssContributions: 'fact',
-  batches: 'fact',
-  stockMovements: 'fact',
-  audit: 'fact',
+	// Editable: the most recent version wins (domain/sync-merge.ts).
+	settings: 'editable',
+	staff: 'editable',
+	suppliers: 'editable',
+	customers: 'editable',
+	products: 'editable',
+	// Facts: written once; only steps forward (voided, confirmed).
+	purchases: 'fact',
+	sales: 'fact',
+	creditPayments: 'fact',
+	returns: 'fact',
+	supplierPayments: 'fact',
+	expenses: 'fact',
+	cashCloses: 'fact',
+	inssContributions: 'fact',
+	batches: 'fact',
+	stockMovements: 'fact',
+	audit: 'fact',
 } as const satisfies Record<string, SyncKind>;
 
 export type SyncTable = keyof typeof SYNC_TABLES;

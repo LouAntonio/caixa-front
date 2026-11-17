@@ -11,10 +11,10 @@ export const TERMS_VERSION = '2026-11-11';
 export type LegalDocId = 'termos' | 'privacidade' | 'piloto' | 'credito';
 
 export const LEGAL_DOCS: { id: LegalDocId; body: string }[] = [
-  { id: 'termos', body: termos },
-  { id: 'privacidade', body: privacidade },
-  { id: 'piloto', body: piloto },
-  { id: 'credito', body: credito },
+	{ id: 'termos', body: termos },
+	{ id: 'privacidade', body: privacidade },
+	{ id: 'piloto', body: piloto },
+	{ id: 'credito', body: credito },
 ];
 
 export const legalDoc = (id: LegalDocId) => LEGAL_DOCS.find((d) => d.id === id)!;

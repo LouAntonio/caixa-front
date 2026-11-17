@@ -7,9 +7,9 @@ import type { CaixaDB } from './db';
  * Inside a transaction, it must include sales, creditPayments and accounts.
  */
 export async function rebuildAccounts(db: CaixaDB): Promise<number> {
-  const [sales, payments] = await Promise.all([db.sales.where('method').equals('credit').toArray(), db.creditPayments.toArray()]);
-  const accounts = creditAccounts(sales, payments);
-  await db.accounts.clear();
-  await db.accounts.bulkPut(accounts);
-  return accounts.length;
+	const [sales, payments] = await Promise.all([db.sales.where('method').equals('credit').toArray(), db.creditPayments.toArray()]);
+	const accounts = creditAccounts(sales, payments);
+	await db.accounts.clear();
+	await db.accounts.bulkPut(accounts);
+	return accounts.length;
 }

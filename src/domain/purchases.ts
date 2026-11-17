@@ -6,24 +6,24 @@ import { greeting } from './whatsapp';
 
 /** Cost of one purchased line: units × cost, or grams × cost per kg (rounded to the cêntimo). */
 export function purchaseLineTotal(line: Pick<PurchaseItem, 'quantity' | 'soldBy' | 'unitCostCents'>): Cents {
-  return lineCostCents(line)!;
+	return lineCostCents(line)!;
 }
 
 export const purchaseTotal = (lines: Pick<PurchaseItem, 'quantity' | 'soldBy' | 'unitCostCents'>[]): Cents =>
-  lines.reduce((a, l) => a + purchaseLineTotal(l), 0);
+	lines.reduce((a, l) => a + purchaseLineTotal(l), 0);
 
 /** Polite order for a supplier, ready to send by WhatsApp (the shopkeeper can change it before sending). */
 export function supplierOrderText(
-  storeName: string,
-  supplierName: string,
-  lines: { name: string; suggested: number; soldBy?: 'weight' }[],
-  now: Date,
+	storeName: string,
+	supplierName: string,
+	lines: { name: string; suggested: number; soldBy?: 'weight' }[],
+	now: Date,
 ): string {
-  const firstName = supplierName.trim();
-  const out = [`*Encomenda — ${storeName}*`, formatDate(now.toISOString()), '', `${greeting(now)}, ${firstName}! Queria encomendar:`];
-  for (const l of lines) out.push(`• ${l.name}: ${formatQuantity(l.suggested, l.soldBy)}`);
-  out.push('', 'Obrigado!');
-  return out.join('\n');
+	const firstName = supplierName.trim();
+	const out = [`*Encomenda — ${storeName}*`, formatDate(now.toISOString()), '', `${greeting(now)}, ${firstName}! Queria encomendar:`];
+	for (const l of lines) out.push(`• ${l.name}: ${formatQuantity(l.suggested, l.soldBy)}`);
+	out.push('', 'Obrigado!');
+	return out.join('\n');
 }
 
 /**
@@ -33,11 +33,11 @@ export function supplierOrderText(
  * stock (or it was negative) or no cost known. Weighed goods: grams weigh, costs are per kg.
  */
 export function costAfterPurchase(
-  before: { stock: number; costCents?: Cents },
-  quantity: number,
-  unitCostCents: Cents,
-  method?: 'average',
+	before: { stock: number; costCents?: Cents },
+	quantity: number,
+	unitCostCents: Cents,
+	method?: 'average',
 ): Cents {
-  if (method !== 'average' || before.costCents === undefined || before.stock <= 0) return unitCostCents;
-  return Math.round((before.stock * before.costCents + quantity * unitCostCents) / (before.stock + quantity));
+	if (method !== 'average' || before.costCents === undefined || before.stock <= 0) return unitCostCents;
+	return Math.round((before.stock * before.costCents + quantity * unitCostCents) / (before.stock + quantity));
 }

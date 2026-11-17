@@ -8,38 +8,38 @@ const handlers: Array<() => void> = [];
 let listening = false;
 
 function isGuard(): boolean {
-  const s: unknown = window.history.state;
-  return typeof s === 'object' && s !== null && (s as { caixaSheet?: unknown }).caixaSheet === true;
+	const s: unknown = window.history.state;
+	return typeof s === 'object' && s !== null && (s as { caixaSheet?: unknown }).caixaSheet === true;
 }
 
 function ensureGuard() {
-  if (!isGuard()) window.history.pushState({ caixaSheet: true }, '');
+	if (!isGuard()) window.history.pushState({ caixaSheet: true }, '');
 }
 
 function onPopState() {
-  const top = handlers.pop();
-  if (top) top();
-  if (handlers.length > 0) ensureGuard();
+	const top = handlers.pop();
+	if (top) top();
+	if (handlers.length > 0) ensureGuard();
 }
 
 /** On a computer, Escape behaves like the back button: it closes only the top-most sheet. */
 function onKeyDown(e: KeyboardEvent) {
-  if (e.key !== 'Escape' || handlers.length === 0) return;
-  e.preventDefault();
-  handlers.pop()!();
+	if (e.key !== 'Escape' || handlers.length === 0) return;
+	e.preventDefault();
+	handlers.pop()!();
 }
 
 /** Registers a "close" callback for the back button. Returns the unregister function. */
 export function registerBackHandler(fn: () => void): () => void {
-  if (!listening) {
-    window.addEventListener('popstate', onPopState);
-    window.addEventListener('keydown', onKeyDown);
-    listening = true;
-  }
-  handlers.push(fn);
-  ensureGuard();
-  return () => {
-    const i = handlers.lastIndexOf(fn);
-    if (i >= 0) handlers.splice(i, 1);
-  };
+	if (!listening) {
+		window.addEventListener('popstate', onPopState);
+		window.addEventListener('keydown', onKeyDown);
+		listening = true;
+	}
+	handlers.push(fn);
+	ensureGuard();
+	return () => {
+		const i = handlers.lastIndexOf(fn);
+		if (i >= 0) handlers.splice(i, 1);
+	};
 }

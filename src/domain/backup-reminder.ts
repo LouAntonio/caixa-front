@@ -9,12 +9,12 @@ export const REMINDER_EVERY_DAYS = 7;
  * Returns the number of days since the last backup (or since the first sale), or null for "no reminder".
  */
 export function backupReminderDays(input: { lastBackupAt?: string; firstSaleAt?: string; now: Date }): number | null {
-  const { lastBackupAt, firstSaleAt, now } = input;
-  if (!firstSaleAt) return null;
-  if (lastBackupAt) {
-    const days = calendarDaysBetween(new Date(lastBackupAt), now);
-    return days >= REMINDER_EVERY_DAYS ? days : null;
-  }
-  const days = calendarDaysBetween(new Date(firstSaleAt), now);
-  return days >= FIRST_REMINDER_DAYS ? days : null;
+	const { lastBackupAt, firstSaleAt, now } = input;
+	if (!firstSaleAt) return null;
+	if (lastBackupAt) {
+		const days = calendarDaysBetween(new Date(lastBackupAt), now);
+		return days >= REMINDER_EVERY_DAYS ? days : null;
+	}
+	const days = calendarDaysBetween(new Date(firstSaleAt), now);
+	return days >= FIRST_REMINDER_DAYS ? days : null;
 }

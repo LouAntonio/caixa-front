@@ -6,22 +6,22 @@ import { useEffect, useRef, useState } from 'react';
  * (very old browsers), true at once.
  */
 export function useSeen<T extends Element>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined');
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || seen) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '200px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [seen]);
-  return [ref, seen] as const;
+	const ref = useRef<T>(null);
+	const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined');
+	useEffect(() => {
+		const el = ref.current;
+		if (!el || seen) return;
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					setSeen(true);
+					io.disconnect();
+				}
+			},
+			{ rootMargin: '200px' },
+		);
+		io.observe(el);
+		return () => io.disconnect();
+	}, [seen]);
+	return [ref, seen] as const;
 }

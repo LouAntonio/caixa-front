@@ -25,9 +25,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm run typecheck
+      # The checks (lint, format, typecheck) run in ci.yml; here only tests and publishing.
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e

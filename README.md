@@ -123,8 +123,11 @@ npm install
 npm run dev        # abre em http://localhost:5173
 npm test           # testes dos cálculos (totais, stock, clientes e prazos, demonstração, cópias)
 npm run e2e        # a app inteira num Android simulado (inclui a revisão de acessibilidade e «Pronto quando»)
+npm run lint       # corrige o código; npm run lint:check só verifica
+npm run format     # põe o código com tabulação de 4 espaços; format:check só verifica
 npm run typecheck
 npm run build
+npm run cipipe     # tudo o que o CI verifica, de uma vez
 ```
 
-A cada push para `main`, o GitHub Actions corre os testes, constrói a app e publica-a no GitHub Pages. Mais detalhes e decisões em `CLAUDE.md`.
+O código usa **tabulação de 4 espaços** (o Prettier trata disso). A cada push e pull request para `main`, o GitHub Actions (`ci.yml`) verifica lint, formatação, tipos e construção; o `deploy.yml` corre os testes e publica no GitHub Pages. Mais detalhes e decisões em `CLAUDE.md`.

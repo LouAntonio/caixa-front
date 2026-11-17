@@ -5,7 +5,7 @@
  * never validates anything for tax purposes.
  */
 export function normaliseNif(input: string | undefined): { ok: true; value?: string } | { ok: false } {
-  const value = (input ?? '').toUpperCase().replace(/[\s.\-/]/g, '');
-  if (value === '') return { ok: true };
-  return /^[A-Z0-9]{6,20}$/.test(value) ? { ok: true, value } : { ok: false };
+	const value = (input ?? '').toUpperCase().replace(/[\s.\-/]/g, '');
+	if (value === '') return { ok: true };
+	return /^[A-Z0-9]{6,20}$/.test(value) ? { ok: true, value } : { ok: false };
 }

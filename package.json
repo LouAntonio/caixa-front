@@ -1,55 +1,62 @@
 {
-  "name": "caixa",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "e2e": "playwright test",
-    "lint": "eslint ."
-  },
-  "dependencies": {
-    "dexie": "^4.4.7",
-    "dexie-react-hooks": "^4.4.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.63.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^22.20.5",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.2.1",
-    "axe-core": "^4.14.0",
-    "eslint": "^10.14.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "fake-indexeddb": "^6.2.8",
-    "prettier": "^3.10.1",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.2",
-    "vite": "^8.3.8",
-    "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.0"
-  },
-  "overrides": {
-    "glob": "^14.0.6",
-    "eslint": {
-      "minimatch": "^11.0.5"
-    },
-    "@eslint/config-array": {
-      "minimatch": "^11.0.5"
-    },
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.5"
-    }
-  }
+	"name": "caixa",
+	"private": true,
+	"version": "1.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite --host",
+		"build": "tsc -b && vite build",
+		"lint": "eslint . --fix",
+		"lint:check": "eslint .",
+		"format": "prettier --write \"src/**/*.{ts,tsx,css,html,json}\" \"e2e/**/*.ts\" \"*.{ts,js,json,html}\"",
+		"format:check": "prettier --check \"src/**/*.{ts,tsx,css,html,json}\" \"e2e/**/*.ts\" \"*.{ts,js,json,html}\"",
+		"typecheck": "tsc -b",
+		"cipipe": "npm run lint:check && npm run format:check && npm run typecheck && npm run build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"e2e": "playwright test"
+	},
+	"dependencies": {
+		"@tanstack/react-query": "^5.107.2",
+		"axios": "^1.21.1",
+		"dexie": "^4.4.7",
+		"dexie-react-hooks": "^4.4.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-icons": "^5.7.0",
+		"react-router-dom": "^7.18.5",
+		"zustand": "^5.1.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@playwright/test": "^1.63.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^22.20.5",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.2.1",
+		"axe-core": "^4.14.0",
+		"eslint": "^10.14.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"fake-indexeddb": "^6.2.8",
+		"prettier": "^3.10.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.72.2",
+		"vite": "^8.3.8",
+		"vite-plugin-pwa": "^2.0.0",
+		"vitest": "^5.1.0"
+	},
+	"overrides": {
+		"glob": "^14.0.6",
+		"eslint": {
+			"minimatch": "^11.0.5"
+		},
+		"@eslint/config-array": {
+			"minimatch": "^11.0.5"
+		},
+		"@typescript-eslint/typescript-estree": {
+			"minimatch": "^11.0.5"
+		}
+	}
 }

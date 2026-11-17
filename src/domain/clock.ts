@@ -10,7 +10,7 @@ export const CLOCK_TOLERANCE_MS = 10 * 60_000;
 
 /** True when the phone's clock is earlier than the last record of the shop (beyond the tolerance). */
 export function clockWentBack(lastRecordAt: string | undefined, now: Date): boolean {
-  if (!lastRecordAt) return false;
-  const last = Date.parse(lastRecordAt);
-  return Number.isFinite(last) && last - now.getTime() > CLOCK_TOLERANCE_MS;
+	if (!lastRecordAt) return false;
+	const last = Date.parse(lastRecordAt);
+	return Number.isFinite(last) && last - now.getTime() > CLOCK_TOLERANCE_MS;
 }
