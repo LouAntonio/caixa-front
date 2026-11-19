@@ -11,7 +11,7 @@ const VALUES = [
 	{
 		icon: PiEye,
 		title: 'Claro, sem letras pequenas',
-		text: 'Os dados são da loja e ficam primeiro no telemóvel. O que o servidor guarda, quem o pode ver e como se sai — tudo escrito para se poder ler.',
+		text: 'Os dados são da loja e ficam primeiro no telemóvel. O que o servidor guarda, quem o pode ver e como se sai: tudo escrito para se poder ler.',
 	},
 	{
 		icon: PiHandshake,
@@ -21,13 +21,13 @@ const VALUES = [
 ];
 
 export function About() {
-	usePageTitle('Sobre — Caixa');
+	usePageTitle('Sobre · Caixa');
 
 	return (
 		<>
 			<PageHeader
 				title="Sobre a Caixa"
-				intro="Uma caixa de mercearia em Angola trabalha com números — e quase sempre na cabeça, no caderno ou num telemóvel que não fala com outro. A Caixa existe para mudar isso."
+				intro="Uma caixa de mercearia em Angola trabalha com números, e quase sempre na cabeça, no caderno ou num telemóvel que não fala com outro. A Caixa existe para mudar isso."
 			/>
 
 			<section className="border-y border-slate-200 bg-slate-50">
@@ -73,8 +73,8 @@ export function About() {
 					<div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-600">
 						<p>
 							Os dados da loja começam e ficam no telemóvel. A conta e o servidor servem para juntar os telemóveis da mesma
-							loja, para repor a app num aparelho novo e para a cópia de segurança — não para revenda, publicidade ou perfil
-							de ninguém.
+							loja, para repor a app num aparelho novo e para a cópia de segurança, não para revenda, publicidade ou perfil de
+							ninguém.
 						</p>
 						<p>
 							Cada alteração importante fica com o registo de quem a fez, e a loja pode exportar tudo o que tem, quando
@@ -95,7 +95,7 @@ export function About() {
 			<EndBand
 				title="Quer ver a Caixa na sua loja?"
 				text="A demonstração abre sem conta; o piloto começa com uma conversa."
-				cta={{ to: '/contacto?assunto=demonstracao', label: 'Pedir demonstração' }}
+				cta={{ to: '/contacto?assunto=demonstracao', label: 'Falar connosco' }}
 			/>
 		</>
 	);

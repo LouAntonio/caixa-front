@@ -6,13 +6,13 @@ const INCLUDED = [
 	'Entrada dos produtos, clientes e saldos iniciais',
 	'Treino da equipa, no telemóvel, em português claro',
 	'Acompanhamento nos primeiros dias de uso',
-	'Os seus dados sempre exportáveis — sem amarras',
+	'Os seus dados sempre exportáveis, sem amarras',
 ];
 
 const FAQ = [
 	{
 		q: 'A demonstração é gratuita?',
-		a: 'Sim. A app abre em demonstração sem conta e sem compromisso, com dados de exemplo — pode ver tudo antes de decidir.',
+		a: 'Sim. A app abre em demonstração sem conta e sem compromisso, com dados de exemplo. Pode ver tudo antes de decidir.',
 	},
 	{
 		q: 'Preciso de internet para vender?',
@@ -24,12 +24,12 @@ const FAQ = [
 	},
 	{
 		q: 'Quando o piloto começa e quanto dura?',
-		a: 'Quando combinar consigo. Definimos juntos o período e o preço do piloto antes de começar — sem surpresas.',
+		a: 'Quando combinar consigo. Definimos juntos o período e o preço do piloto antes de começar, sem surpresas.',
 	},
 ];
 
 export function Pricing() {
-	usePageTitle('Preços e piloto — Caixa');
+	usePageTitle('Preços e piloto · Caixa');
 
 	return (
 		<>
@@ -58,7 +58,7 @@ export function Pricing() {
 						</ul>
 						<div className="mt-7">
 							<PrimaryLink to="/contacto?assunto=piloto" className="w-full">
-								Falar sobre o piloto
+								Falar connosco
 							</PrimaryLink>
 						</div>
 					</article>
@@ -85,7 +85,7 @@ export function Pricing() {
 							</li>
 						</ul>
 						<div className="mt-7">
-							<AppLink className="w-full">Abrir a demonstração</AppLink>
+							<AppLink className="w-full">Abrir a app</AppLink>
 						</div>
 					</article>
 				</div>
@@ -105,8 +105,8 @@ export function Pricing() {
 
 			<EndBand
 				title="Vamos combinar o piloto da sua loja?"
-				text="Uma conversa curta chega para perceber o seu caso e propor preço e período — sem compromisso."
-				cta={{ to: '/contacto?assunto=piloto', label: 'Falar sobre o piloto' }}
+				text="Uma conversa curta chega para perceber o seu caso e propor preço e período, sem compromisso."
+				cta={{ to: '/contacto?assunto=piloto', label: 'Falar connosco' }}
 			/>
 		</>
 	);

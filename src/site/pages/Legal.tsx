@@ -27,7 +27,7 @@ const PATHS: Record<LegalDocId, string> = {
 
 /** One legal document, straight from docs/legal (the same text the app shows offline). */
 export function Legal({ id }: { id: LegalDocId }) {
-	usePageTitle(`${TITLES[id]} — Caixa`);
+	usePageTitle(`${TITLES[id]} · Caixa`);
 
 	return (
 		<article className={`${container} max-w-3xl pb-16 pt-12`}>
@@ -56,7 +56,7 @@ export function Legal({ id }: { id: LegalDocId }) {
 			<p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500">
 				Dúvidas sobre este documento?{' '}
 				<Link to="/contacto" className="font-semibold text-brand-700 underline-offset-4 hover:underline">
-					Fale connosco
+					Falar connosco
 				</Link>
 				.
 			</p>

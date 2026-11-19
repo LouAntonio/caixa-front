@@ -80,7 +80,7 @@ export function Section({ title, intro, children }: { title?: string; intro?: st
 	);
 }
 
-/** The closing band of a page: one sentence, one CTA. */
+/** The closing band of a page: one sentence, one CTA. The app CTA must be a plain link (see AppLink). */
 export function EndBand({ title, text, cta }: { title: string; text: string; cta: { to: string; label: string } }) {
 	return (
 		<section className="border-t border-slate-200 bg-slate-50">
@@ -88,7 +88,7 @@ export function EndBand({ title, text, cta }: { title: string; text: string; cta
 				<h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{title}</h2>
 				<p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">{text}</p>
 				<div className="mt-7">
-					<PrimaryLink to={cta.to}>{cta.label}</PrimaryLink>
+					{cta.to === APP_HREF ? <AppLink>{cta.label}</AppLink> : <PrimaryLink to={cta.to}>{cta.label}</PrimaryLink>}
 				</div>
 			</div>
 		</section>

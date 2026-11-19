@@ -11,7 +11,7 @@ const NAV = [
 ];
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-	`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold transition ${
+	`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold transition-colors duration-200 ${
 		isActive ? 'text-brand-700' : 'text-slate-700 hover:text-slate-900'
 	}`;
 
@@ -42,7 +42,7 @@ export function SiteLayout() {
 						</Link>
 						<a
 							href={APP_HREF}
-							className="inline-flex min-h-10 items-center rounded-xl bg-brand-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-800"
+							className="inline-flex min-h-10 items-center rounded-xl bg-brand-700 px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-brand-800"
 						>
 							Abrir a app
 						</a>
@@ -124,7 +124,7 @@ export function SiteLayout() {
 					</nav>
 				</div>
 				<div className={`${container} border-t border-slate-200 py-5 text-sm text-slate-500`}>
-					© {new Date().getFullYear()} Caixa — feito para lojas em Angola.
+					© {new Date().getFullYear()} Caixa · feito para lojas em Angola.
 				</div>
 			</footer>
 		</div>

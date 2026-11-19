@@ -12,14 +12,14 @@ const SUBJECTS = [
 ] as const;
 
 const inputClass =
-	'min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none';
+	'min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-brand-700';
 
 /**
  * The one form of the site: it goes to POST /api/contact (same origin) and a person answers.
  * «?assunto=» pre-fills the subject, so links from Preços arrive already aimed.
  */
 export function Contact() {
-	usePageTitle('Contacto — Caixa');
+	usePageTitle('Contacto · Caixa');
 	const [params] = useSearchParams();
 	const prefill = SUBJECTS.find((s) => s.value === params.get('assunto'))?.value ?? 'contacto';
 
@@ -59,7 +59,7 @@ export function Contact() {
 		<>
 			<PageHeader
 				title="Fale connosco"
-				intro="Demonstração, piloto ou uma dúvida sobre a sua loja — escreva e respondemos, em português, sem robotzinho."
+				intro="Demonstração, piloto ou uma dúvida sobre a sua loja: escreva e respondemos, em português, sem robotzinho."
 			/>
 
 			<section className={`${container} pb-14`}>
@@ -70,11 +70,11 @@ export function Contact() {
 								<PiCheckCircle className="h-8 w-8 text-brand-700" aria-hidden="true" />
 								<h2 className="mt-4 text-xl font-extrabold text-slate-900">Mensagem enviada</h2>
 								<p className="mt-2 leading-relaxed text-slate-700">
-									Obrigado. Respondemos para o seu e-mail ou telefone o mais rápido possível — normalmente um dia útil.
+									Obrigado. Respondemos para o seu e-mail ou telefone o mais rápido possível, normalmente um dia útil.
 								</p>
 								<button
 									type="button"
-									className="mt-5 min-h-11 rounded-xl border border-brand-700 px-5 py-2.5 font-semibold text-brand-700"
+									className="mt-5 min-h-11 rounded-xl border border-brand-700 px-5 py-2.5 font-semibold text-brand-700 transition-colors duration-200 hover:bg-brand-50"
 									onClick={() => {
 										setName('');
 										setEmail('');
@@ -157,7 +157,7 @@ export function Contact() {
 									<button
 										type="submit"
 										disabled={state === 'sending'}
-										className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-7 py-3 font-bold text-white transition hover:bg-brand-800 disabled:opacity-60"
+										className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-7 py-3 font-bold text-white transition-colors duration-200 hover:bg-brand-800 disabled:opacity-60"
 									>
 										{state === 'sending' ? 'A enviar…' : 'Enviar mensagem'}
 									</button>
@@ -186,7 +186,7 @@ export function Contact() {
 							</p>
 						</div>
 						<p className="text-sm leading-relaxed text-slate-600">
-							Os seus dados servem apenas para responder à mensagem — tal como a{' '}
+							Os seus dados servem apenas para responder à mensagem, tal como a{' '}
 							<Link to="/privacidade" className="font-semibold text-brand-700 underline-offset-4 hover:underline">
 								política de privacidade
 							</Link>{' '}
