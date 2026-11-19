@@ -19,6 +19,7 @@
 	"dependencies": {
 		"@tanstack/react-query": "^5.107.2",
 		"axios": "^1.21.1",
+		"better-auth": "^1.7.25",
 		"dexie": "^4.4.7",
 		"dexie-react-hooks": "^4.4.0",
 		"react": "^19.3.1",

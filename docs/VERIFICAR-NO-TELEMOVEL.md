@@ -6,7 +6,7 @@ Antes de começar, anote o **modelo do telemóvel**, a **versão do Android** e 
 
 | N.º | Faça isto                                                                                                                                   | Deve acontecer isto                                                                |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| 1   | No Chrome, abra https://evanderevaristo137-commits.github.io/Caixa/ e toque em **Instalar app** (em «Mais» ou nos três pontos ⋮ do Chrome). | Aparece o ícone «Caixa» no ecrã inicial.                                           |
+| 1   | No Chrome, abra o endereço da loja (o site; a app fica em `/app`) e toque em **Instalar app** (em «Mais» ou nos três pontos ⋮ do Chrome). | Aparece o ícone «Caixa» no ecrã inicial.                                           |
 | 2   | Ponha o telemóvel em **modo de avião** e abra a app pelo ícone.                                                                             | A app abre e funciona, com tudo o que lá estava.                                   |
 | 3   | Na demonstração, faça uma **venda de 3 produtos** em numerário, a contar o tempo.                                                           | Menos de 30 segundos, do primeiro toque ao «Venda registada».                      |
 | 4   | Toque no botão da câmara em «Vender» e aponte para o **código de barras** de um produto de verdade.                                         | A câmara lê o código (num produto que a app não conhece, propõe criá-lo).          |

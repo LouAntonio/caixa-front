@@ -18,7 +18,8 @@ interface Manifest {
 
 test('«instalo no ecrã inicial»: the phone finds everything it needs to install the app', async ({ page, request }) => {
 	await page.goto('./');
-	const base = new URL('./', page.url()).pathname;
+	const base = new URL('./', page.url()).pathname; // …/app/ — where the app itself opens
+	const site = base.slice(0, -'app/'.length); // the manifest's scope is the whole site (the PWA may open its pages)
 	const href = await page.locator('link[rel="manifest"]').getAttribute('href');
 	const url = new URL(href!, page.url());
 	const manifest = (await (await request.get(url.href)).json()) as Manifest;
@@ -28,7 +29,7 @@ test('«instalo no ecrã inicial»: the phone finds everything it needs to insta
 		lang: 'pt-AO',
 		display: 'standalone',
 		start_url: base,
-		scope: base,
+		scope: site,
 	});
 	// The icons Android asks for, including one that fills the round shape of some phones.
 	expect(manifest.icons).toEqual(

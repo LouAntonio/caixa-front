@@ -1,37 +1,54 @@
 # O que comprar para o servidor
 
-Lista para o fundador, preparada no fim da Fase 6 (13/11/2026). Os preços foram vistos nesse dia: **confirme no site de cada serviço no dia da compra**, porque mudam.
+Lista para o fundador, preparada na Fase 6 (quando a passagem para o servidor próprio ficou pronta). Os preços são indicativos: **confirme no site de cada serviço no dia da compra**, porque mudam.
 
 ## Resumo
 
-| O quê                                                         | Para quê                                                                                                           | Custo (13/11/2026)                                                                                                                         | Quando                                             |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| **Endereço próprio da app** (domínio, por exemplo `caixa.ao`) | A app instalada fica presa ao endereço onde foi instalada. Tem de ser o definitivo antes das lojas reais.          | `.ao`: entre cerca de 20.000 e 40.000 Kz por ano, conforme o registador (pedem NIF ou BI). `.com`: cerca de 10 a 15 USD por ano.           | **Primeiro**, antes de tudo.                       |
-| **Supabase, plano Pro**                                       | A base de dados na nuvem: contas por loja, cópia automática, vários telemóveis na mesma loja e o painel do piloto. | 25 USD por mês (inclui 10 USD de servidor, o suficiente para o piloto). Paga-se com cartão internacional (Visa ou Mastercard), em dólares. | Antes da primeira loja real a usar contas.         |
-| **Envio de e-mails** (para entrar na conta)                   | O código de entrada chega por e-mail.                                                                              | Grátis nos planos pequenos (por exemplo Brevo ou Resend).                                                                                  | Junto com o Supabase.                              |
-| SMS (entrar com o número de telefone)                         | Mais simples para quem não usa e-mail.                                                                             | Pago por mensagem.                                                                                                                         | **Não agora**: só com a sua aprovação, mais tarde. |
+| O quê                                                         | Para quê                                                                                                          | Custo (orientação)                                                                                                          | Quando                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| **Endereço próprio da app** (domínio, por exemplo `caixa.ao`) | O site, a app e a API ficam todos no mesmo endereço. Tem de ser o definitivo antes das lojas reais.                 | `.ao`: entre cerca de 20.000 e 40.000 Kz por ano, conforme o registador (pedem NIF ou BI). `.com`: cerca de 10 a 15 USD/ano. | **Primeiro**, antes de tudo.                      |
+| **Servidor** (VPS, 1 vCPU / 1–2 GB)                           | Corre os dois contentores Docker da plataforma (site+app e API). É a máquina das lojas reais.                       | Entre cerca de 5 e 15 USD por mês (Hetzner, DigitalOcean, OVH, Azure…).                                                     | Antes da primeira loja real a usar contas.        |
+| **Base de dados** (Neon, plano Free ou Launch)                | Postgres gerido: contas por loja, sincronização dos telemóveis e o painel do piloto. Cópias automáticas incluídas.  | Free: suficiente para ligar e testar. Launch: a partir de cerca de 19 USD/mês, com mais ramos e retenção.                    | Junto com o servidor.                             |
+| **Envio de e-mails** (Resend)                                 | Verificação de e-mail, recuperação de palavra-passe e magic link.                                                  | Grátis até 3.000 e-mails/mês (plano Free).                                                                                   | Junto com a base de dados.                        |
+| **Certificado HTTPS** (Let's Encrypt, gratuito)               | Ligação segura (obrigatória: a app só comunica por origem segura).                                                 | Grátis, renovado sozinho com o certbot.                                                                                      | Depois de o domínio apontar para o servidor.      |
+| SMS (entrar com o número de telefone)                         | Mais simples para quem não usa e-mail.                                                                            | Pago por mensagem.                                                                                                           | **Não agora**: só com a sua aprovação, mais tarde. |
 
-A app continua publicada **de graça** no GitHub Pages, também com o endereço próprio e com ligação segura (HTTPS).
+## Como está montado (ver `docker-compose.yml` na raiz)
 
-## O que não comprar
+```
+nao-telemovel  →  nginx (contentor "web")  →  ficheiros do site e da app (/ e /app)
+                        └── /api  →  API NestJS (contentor "api")  →  Neon (Postgres, remoto)
+```
 
-- **Hospedagem de sites comum** (cPanel, WordPress): a app já está publicada de graça e não precisa dela. O que falta é a base de dados com contas.
-- **Servidor virtual (VPS):** é mais barato, mas obriga a manter e a proteger a máquina todos os dias. Com dados de lojas reais, é um risco que não compensa no piloto.
+- **Uma só origem:** o nginx serve as páginas e encaminha `/api` para a API. É por isso que não há CORS e o `connect-src 'self'` da app se mantém verdadeiro.
+- **Dois contentores, nada mais:** não há Redis, nem fila, nem armazenamento de ficheiros — a base de dados é a do Neon e as variáveis todas estão em `back/.env`.
+- **Levantar na máquina:**
 
-## Porque o Supabase
+  ```bash
+  git clone <repositorio> && cd caixa
+  cp back/.env.example back/.env   # preencher (ver abaixo)
+  docker compose up -d --build
+  ```
 
-- **Base de dados gerida** (Postgres), com contas e com regras para que cada loja veja só os seus dados. Não há máquina para manter.
-- **Plano gratuito:** serve para eu ligar a app e testar. Tem 500 MB, e o projecto pára sozinho depois de uma semana sem uso. Não serve para lojas reais.
-- **Plano Pro (25 USD por mês):**
-  - inclui 100.000 utilizadores por mês, 8 GB de base de dados e 250 GB de tráfego;
-  - nunca pára por falta de uso;
-  - tem cópias diárias;
-  - o limite de gastos vem ligado: ao chegar ao limite, pára em vez de cobrar mais.
-- **Chega para o piloto:** 30 lojas com 80 vendas por dia somam cerca de 4 MB por dia, cerca de 1,5 GB por ano. Cabe nos 8 GB, mesmo com folga.
+- **Saúde:** `docker compose ps` (o contentor da API tem healthcheck em `/api/health`); a documentação da API fica em `/docs`.
+
+## `back/.env` em produção
+
+| Variável             | Valor em produção                                                            |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `DATABASE_URL`       | ligação do Neon (o projecto novo, **sem** dados do projecto antigo)           |
+| `BETTER_AUTH_SECRET` | gerado: `openssl rand -base64 32`                                            |
+| `BETTER_AUTH_URL`    | `https://<dominio>`                                                          |
+| `FRONT_URL`          | `https://<dominio>` (os links de e-mail apontam para aqui)                    |
+| `CORS_ORIGINS`       | `https://<dominio>` (em produção é a mesma origem)                            |
+| `RESEND_API_KEY`     | chave do Resend                                                              |
+| `RESEND_FROM`        | domínio verificado no Resend (ex.: `Caixa <avisos@caixa.ao>`)                 |
+| `GOOGLE_CLIENT_*`    | opcionais (entrar com Google)                                                |
+| `ADMIN_EMAIL`/`ADMIN_PASSWORD` | conta do administrador criada pelo seed                           |
 
 ## Onde ficam os dados (a região)
 
-- O Supabase **não tem região em África**. As mais perto são na Europa (Frankfurt, Paris, Londres, Irlanda, Zurique, Estocolmo) e em São Paulo.
+- O Neon **não tem região em África**. As mais perto são na Europa (Frankfurt, Paris, Londres, Irlanda…) e em São Paulo.
 - **Proposta: Europa, numa região da União Europeia** (por exemplo Frankfurt), por causa das regras de protecção de dados da União Europeia (RGPD). A sincronização corre em segundo plano: a distância não se nota ao vender.
 - **Lei n.º 22/11 (protecção de dados, Angola):**
   - enviar dados para um país com protecção adequada exige **notificar** a Agência de Protecção de Dados (APD);
@@ -43,26 +60,17 @@ A app continua publicada **de graça** no GitHub Pages, também com o endereço 
 ## Ordem sugerida
 
 1. **Escolher e comprar o endereço.**
-   - Eu ligo-o ao GitHub Pages (grátis, com HTTPS).
-   - As lojas de teste reinstalam a app no endereço novo. Os dados de teste ficam no endereço antigo, e as lojas reais ainda não começaram.
 2. **Rever com o advogado:** a Política de privacidade e a notificação (ou autorização) da APD.
-3. **Criar a conta no Supabase:**
-   - **em nome do fundador ou da empresa**, com a sua própria palavra-passe;
-   - se eu precisar de acesso, o fundador convida-me para a organização (nunca partilhar a palavra-passe);
-   - escolher a região;
-   - começar no plano gratuito para a ligação e os testes, e passar ao Pro antes da primeira loja real.
-4. **Eu ligo a app** (Fase 2 do produto). A app já está preparada (ver `docs/SINCRONIZACAO.md`):
-   - contas por loja;
-   - sincronização;
-   - cópia automática;
-   - o painel do piloto.
+3. **Comprar o servidor** e apontar o domínio para ele (A/AAAA no registador).
+4. **Criar a conta no Neon** (em nome do fundador ou da empresa, com a sua própria palavra-passe), escolher a região e copiar a ligação para `back/.env`.
+5. **Criar a conta no Resend** e verificar o domínio de envio.
+6. **Levantar a stack** (`docker compose up -d --build`), pôr o HTTPS (certbot) e correr as migrações/seed (`npx prisma migrate deploy && npx prisma db seed` dentro do contentor da API).
+7. **Depois:** o painel do piloto e as contas por loja já funcionam pela API (`/api/admin/*`).
 
-## Fontes (consultadas a 13/11/2026)
+## Fontes (consultadas na Fase 6)
 
-- Preços do Supabase: [makerkit.dev](https://makerkit.dev/blog/saas/supabase-pricing), [nocode.mba](https://www.nocode.mba/articles/supabase-pricing), [jetadmin.io](https://www.jetadmin.io/blog/supabase-pricing-2026-guide-to-plans-limits-and-real-world-costs/); página oficial a confirmar: supabase.com/pricing.
-- Pausa dos projectos gratuitos: [Supabase, perguntas frequentes](https://supabase.com/kb/faqs/platform/free-project-pausing).
-- Regiões: [Supabase, regiões disponíveis](https://supabase.com/docs/guides/platform/regions).
-- E-mails das contas: [Supabase, lista para produção](https://supabase.com/docs/guides/deployment/going-into-prod).
-- Endereço próprio com HTTPS no GitHub Pages: [GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
+- Preços do Neon: [neon.com/pricing](https://neon.com/pricing).
+- Let's Encrypt / certbot: [certbot.eff.org](https://certbot.eff.org/).
+- Resend (planos): [resend.com/pricing](https://resend.com/pricing).
 - Domínios `.ao`: [DNS.AO](https://dns.ao/ao/noticias/comunicado-venda-de-novos-dominios/), [registar.ao](https://www.registar.ao/dominios/ao?language=english), [novaweb.ao](https://novaweb.ao/dominios), [angoweb.ao](https://angoweb.ao/cart.php?gid=registerdomain).
-- Lei n.º 22/11: [lex.ao](https://lex.ao/docs/assembleia-nacional/2011/lei-n-o-22-11-de-17-de-junho/); proposta de 2025: [angolex.com](https://angolex.com/paginas/projecto-lei/proposta-de-lei-de-proteccao-de-dados-pessoais-versao-2025a.html).
+- Lei n.º 22/11: [lex.ao](https://lex.ao/docs/assembleia-nacional/2011/lei-n-o-22-11-de-17-de-junho/); proposta de 2025: [angolex.com](https://www.angolex.com/paginas/projecto-lei/proposta-de-lei-de-proteccao-de-dados-pessoais-versao-2025a.html).

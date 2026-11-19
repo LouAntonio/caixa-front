@@ -6,7 +6,7 @@ App para pequenos negócios em Angola: registar vendas, receber por vários meio
 
 ## Abrir no telemóvel
 
-1. No Chrome do Android, abra: **https://evanderevaristo137-commits.github.io/Caixa/** (com «C» maiúsculo)
+1. No Chrome do Android, abra o endereço da loja (o site da Caixa; a app fica em **`/app`**).
 2. Toque em **Instalar app** (no ecrã «Mais», ou nos três pontos ⋮ do Chrome → «Instalar app» / «Adicionar ao ecrã inicial»).
 3. A partir daí abre pelo ícone «Caixa», mesmo sem internet.
 4. Na primeira vez, a app mostra os **Termos de uso** e a **Política de privacidade**: toque em «Aceitar e começar» para usar com os dados da sua loja, ou em «Ver só a demonstração».
@@ -90,11 +90,11 @@ Em **Mais → Piloto e ajuda → Termos e condições** estão, para ler sem int
 
 A app **não emite facturas**. Em **Mais → A loja → Dados para facturação (opcional)** pode juntar a morada, o regime de IVA e o IVA habitual da loja; nos produtos, a unidade e o IVA; nos clientes, o NIF. A app mostra o que ainda falta e exporta as vendas e anulações no formato que o parceiro de facturação certificado pela AGT vai receber. Tudo isto está explicado, para os parceiros, em [`docs/INTEGRACOES.md`](docs/INTEGRACOES.md).
 
-## Preparado para vários telemóveis e cópia na nuvem
+## Vários telemóveis da mesma loja, com servidor
 
-Hoje cada loja vive só no seu telemóvel. A app já está preparada para, quando houver servidor (Fase 2), juntar vários telemóveis da mesma loja e guardar uma cópia na nuvem: sabe o que partilhar, o que nunca sai do telemóvel (códigos e chaves) e como juntar duas versões sem perder vendas. Enquanto não houver servidor, nada disto envia dados nem custa nada. Está explicado em [`docs/SINCRONIZACAO.md`](docs/SINCRONIZACAO.md).
+A app está ligada ao servidor da loja (ver [`docs/SINCRONIZACAO.md`](docs/SINCRONIZACAO.md)): os dados vivem primeiro no telemóvel (a app funciona sem internet) e, quando há rede, sobem para o servidor — que guarda a cópia da loja e junta os telemóveis todos, pelas regras certas, sem ninguém perder o que registou. Entrar na conta (e-mail ou magic link) liga o telemóvel à loja no servidor.
 
-O que comprar para o servidor (serviço, região onde ficam os dados, endereço próprio da app), com os preços vistos a 13/11/2026: [`docs/SERVIDOR.md`](docs/SERVIDOR.md).
+O servidor é a própria infra-estrutura desta pasta: `docker compose up -d --build` na máquina da loja sobe a API e o site na mesma origem (ver `docker-compose.yml` na raiz e [`docs/SERVIDOR.md`](docs/SERVIDOR.md) para o que comprar).
 
 ## Cópias de segurança
 
@@ -130,4 +130,4 @@ npm run build
 npm run cipipe     # tudo o que o CI verifica, de uma vez
 ```
 
-O código usa **tabulação de 4 espaços** (o Prettier trata disso). A cada push e pull request para `main`, o GitHub Actions (`ci.yml`) verifica lint, formatação, tipos e construção; o `deploy.yml` corre os testes e publica no GitHub Pages. Mais detalhes e decisões em `CLAUDE.md`.
+O código usa **tabulação de 4 espaços** (o Prettier trata disso). A cada push e pull request para `main`, o GitHub Actions (`.github/workflows/ci.yml`, na raiz do repositório) verifica lint, formatação, tipos, construção e testes dos dois lados (API e site), e corre o e2e do Android simulado. Mais detalhes e decisões em `CLAUDE.md`.

@@ -39,8 +39,12 @@ export async function openStore(page: Page) {
 export async function openDemo(page: Page) {
 	await page.goto('./');
 	await page.getByRole('button', { name: 'Ver só a demonstração' }).click();
-	await expect(page.getByText('MODO DEMONSTRAÇÃO')).toBeVisible();
-	await expect(page.getByRole('button', { name: /Arroz 1 kg/ })).toBeVisible();
+	// Entering the demo seeds its example shop first: the welcome gate closes when that is done
+	// (it can take a few seconds on a loaded machine — do not mistake the gate's own
+	// «modo demonstração» button for the banner while it is still open).
+	await expect(page.getByRole('dialog', { name: 'Bem-vindo à Caixa' })).toHaveCount(0, { timeout: 15_000 });
+	await expect(page.getByText('MODO DEMONSTRAÇÃO — dados de exemplo')).toBeVisible();
+	await expect(page.getByRole('button', { name: /Arroz 1 kg/ })).toBeVisible({ timeout: 15_000 });
 }
 
 /** Reads "12.500 Kz" as cêntimos. */

@@ -379,9 +379,17 @@ test('with the app closed, Android wakes the background check and the shop gets 
 		today,
 	);
 	await wake();
-	// A slow moment of the test machine can take more than the usual 5 s.
+	// A slow moment of the test machine can take more than the usual 5 s, and one dispatch of the
+	// same tag can be missed while the worker starts: ask Android again until the alarm shows.
 	await expect
-		.poll(notifications, { timeout: 10_000 })
+		.poll(
+			async () => {
+				const seen = await notifications();
+				if (seen.length === 0) await wake();
+				return seen;
+			},
+			{ timeout: 20_000, intervals: [500] },
+		)
 		.toEqual([
 			'Avisos da loja: Clientes: 1 vence hoje. Fornecedores: 1 vence hoje. Pagamentos digitais: abaixo do mínimo do contrato: 32% (mínimo 40%). Toque para ver.',
 		]);

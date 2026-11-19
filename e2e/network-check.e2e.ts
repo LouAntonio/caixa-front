@@ -1,4 +1,4 @@
-import { test } from './fixtures';
+import { expect, test } from './fixtures';
 import { luandaTime, nav, openDemo } from './helpers';
 
 // The check every whole-app test makes (fixtures.ts): the app talks to no other server.
@@ -8,6 +8,16 @@ test.beforeEach(async ({ context }) => {
 });
 
 test('a WhatsApp link the person taps opens WhatsApp, and what its page asks for is not the app', async ({ page, context }) => {
+	// WhatsApp's own page says the CSP thing: listen from the context BEFORE the link is tapped,
+	// so the message of the page that opens cannot be missed (a listener attached after it fired
+	// would wait forever for a console event that already happened).
+	const fromWhatsApp: string[] = [];
+	context.on('console', (message) => {
+		const url = message.page()?.url() ?? '';
+		if (message.type() === 'error' && /^https:\/\/[^/]*(?:whatsapp\.com|wa\.me)/.test(url)) {
+			fromWhatsApp.push(message.text());
+		}
+	});
 	// WhatsApp, as it answers on the internet (here, without internet): wa.me sends the browser on to
 	// its own page, which loads its own files and writes its own messages.
 	await context.route('https://wa.me/**', (route) =>
@@ -26,9 +36,8 @@ test('a WhatsApp link the person taps opens WhatsApp, and what its page asks for
 	const whatsApp = context.waitForEvent('page');
 	await page.getByRole('link', { name: 'Lembrar por WhatsApp' }).click();
 	const opened = await whatsApp;
-	const said = opened.waitForEvent('console');
 	await opened.waitForURL(/^https:\/\/api\.whatsapp\.com\/send\//);
-	await said;
+	await expect.poll(() => fromWhatsApp.some((text) => text.includes('Content Security Policy'))).toBe(true);
 	await opened.close();
 });
 

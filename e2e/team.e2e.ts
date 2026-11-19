@@ -100,7 +100,7 @@ test('employees: the owner adds a seller, she sells with her own code, and the a
 	await page.getByRole('banner').getByRole('button', { name: 'Trocar' }).click();
 	await chooser.getByRole('button', { name: /^Dono/ }).click();
 	await page.getByRole('dialog', { name: 'Código de Dono' }).getByLabel('Código').fill('2580');
-	await page.getByRole('button', { name: 'Entrar' }).click();
+	await page.getByRole('button', { name: 'Entrar', exact: true }).click();
 	await expect(page.getByRole('banner')).toContainText('A usar a app: Dono');
 	await openMore(page, 'Segurança e cópias');
 	await page.getByRole('button', { name: 'Ver registo' }).click();

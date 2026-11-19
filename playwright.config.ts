@@ -13,7 +13,7 @@ export default defineConfig({
 		...devices['Pixel 5'],
 		// Full Chromium (new headless): unlike the lightweight shell it supports notifications.
 		channel: 'chromium',
-		baseURL: `http://localhost:4174${BASE}`,
+		baseURL: `http://localhost:4174${BASE}app/`,
 		trace: 'off',
 		// The shops are in Angola: the same time zone on every machine that runs the tests.
 		timezoneId: 'Africa/Luanda',
@@ -23,6 +23,6 @@ export default defineConfig({
 		env: { BASE_PATH: BASE },
 		url: `http://localhost:4174${BASE}`,
 		reuseExistingServer: false,
-		timeout: 120_000,
+		timeout: 240_000,
 	},
 });

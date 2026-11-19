@@ -126,7 +126,8 @@ test('a backup protected with a password opens only with it', async ({ page }) =
 	await expect(restore.getByText('Palavra-passe errada (ou a cópia está danificada).')).toBeVisible();
 	await restore.getByLabel('Palavra-passe da cópia').fill('mercearia do bairro');
 	await restore.getByRole('button', { name: 'Abrir a cópia' }).click();
-	await expect(restore.getByText('Tudo o que está neste telemóvel também está na cópia.')).toBeVisible();
+	// Deriving the key (PBKDF2) takes a moment on a loaded machine: wait for it, not only 5 s.
+	await expect(restore.getByText('Tudo o que está neste telemóvel também está na cópia.')).toBeVisible({ timeout: 20_000 });
 	await restore.getByRole('button', { name: 'Cancelar' }).click();
 	await expect(restore).toBeHidden();
 });

@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// On GitHub Pages the app lives under /<repo-name>/; the CI sets BASE_PATH.
+// The app can live under a base path (/caixa-e2e/ in the e2e tests); the CI/tests set BASE_PATH.
 const base = process.env.BASE_PATH ?? '/';
 
 // Which version a shop has (shown in «Mais» and in the pilot summary): the number in package.json,
@@ -22,7 +22,8 @@ const APP_DEFINES = {
  * anywhere else or to send data anywhere (connect-src 'self'). This is what makes the promise
  * "the data stay on the phone" a rule, not only good behaviour. WhatsApp links still open (they are
  * navigation, not requests from the app). Only in the build: the development server needs more.
- * GitHub Pages cannot send headers, so it goes in a <meta> (frame-ancestors is not possible there).
+ * The server sends this header itself (nginx, see nginx.conf); in the build it also goes in a
+ * <meta>, so the rule holds even where headers cannot be set (frame-ancestors is not possible there).
  */
 export const CONTENT_SECURITY_POLICY = [
 	"default-src 'self'",
@@ -58,6 +59,16 @@ function contentSecurityPolicy(): Plugin {
 export default defineConfig({
 	base,
 	define: APP_DEFINES,
+	// In development the site and the API are on different ports; in production the same server
+	// serves both (no proxy needed). The proxy keeps `connect-src 'self'` true in dev too.
+	server: {
+		proxy: {
+			'/api': {
+				target: process.env.API_URL ?? 'http://localhost:3000',
+				changeOrigin: true,
+			},
+		},
+	},
 	plugins: [
 		contentSecurityPolicy(),
 		react(),
@@ -70,7 +81,9 @@ export default defineConfig({
 				short_name: 'Caixa',
 				description: 'A caixa da sua loja no telemóvel',
 				lang: 'pt-AO',
-				start_url: base,
+				// The app opens at /app (the institutional pages are the rest of the site);
+				// the service worker's scope stays at the root so it can control them too.
+				start_url: `${base}app/`,
 				scope: base,
 				display: 'standalone',
 				orientation: 'portrait',
@@ -84,8 +97,9 @@ export default defineConfig({
 			},
 			workbox: {
 				globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-				// sw-alerts.js is loaded by importScripts, not precached as a page asset.
-				globIgnores: ['sw-alerts.js'],
+				// sw-alerts.js is loaded by importScripts, not precached as a page asset;
+				// site/shots are the site's screenshots — big, and only for the pages, not the app.
+				globIgnores: ['sw-alerts.js', 'site/shots/**'],
 				navigateFallback: 'index.html',
 				// Background payment reminders (see public/sw-alerts.js).
 				importScripts: ['sw-alerts.js'],

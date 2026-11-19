@@ -19,6 +19,7 @@ import { ShopTypesCard } from './settings/ShopTypes';
 import { OwnerPinCard } from './settings/OwnerPinCard';
 import { IntegrityCard } from './settings/IntegrityCard';
 import { DataCard } from './settings/DataCard';
+import { SyncCard } from './settings/SyncCard';
 import { AuditLogCard } from './settings/AuditLogCard';
 import { MoreSection, useOpenSections } from './settings/MoreSection';
 import { StaffCard } from './settings/StaffCard';
@@ -52,6 +53,7 @@ function Sections({ settings }: { settings: Settings }) {
 		return (
 			<div className="space-y-3 p-3">
 				<InstallCard />
+				<SyncCard />
 				<Card className="space-y-3">
 					<p className="text-slate-700">{t.team.ownerOnly}</p>
 					<Button variant="secondary" className="w-full" onClick={team.choose}>
@@ -87,6 +89,7 @@ function Sections({ settings }: { settings: Settings }) {
 			>
 				<OwnerPinCard />
 				<StaffCard />
+				<SyncCard />
 				<DataCard />
 				<IntegrityCard />
 				<AuditLogCard />
