@@ -59,6 +59,12 @@ function contentSecurityPolicy(): Plugin {
 export default defineConfig({
 	base,
 	define: APP_DEFINES,
+	// Fonts are always real files, never data: URIs: the CSP allows fonts from our own origin
+	// only (font-src 'self'), so an inlined font would be refused by the browser. Small files
+	// (under the default 4096 bytes) would otherwise be inlined — one subset of Manrope is.
+	build: {
+		assetsInlineLimit: (filePath) => (filePath.endsWith('.woff2') ? false : undefined),
+	},
 	// In development the site and the API are on different ports; in production the same server
 	// serves both (no proxy needed). The proxy keeps `connect-src 'self'` true in dev too.
 	server: {

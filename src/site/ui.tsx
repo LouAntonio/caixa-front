@@ -31,7 +31,7 @@ export function PrimaryLink({ to, children, className = '' }: { to: string; chil
 	return (
 		<Link
 			to={to}
-			className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 text-base font-bold text-white shadow-sm transition hover:bg-brand-800 ${className}`}
+			className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 text-base font-bold text-white shadow-sm transition-colors duration-200 hover:bg-brand-800 ${className}`}
 		>
 			{children}
 		</Link>
@@ -49,7 +49,7 @@ export function AppLink({ children, className = '' }: { children: ReactNode; cla
 	return (
 		<a
 			href={APP_HREF}
-			className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 text-base font-bold text-white shadow-sm transition hover:bg-brand-800 ${className}`}
+			className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 text-base font-bold text-white shadow-sm transition-colors duration-200 hover:bg-brand-800 ${className}`}
 		>
 			{children}
 		</a>

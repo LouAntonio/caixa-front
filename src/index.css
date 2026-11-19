@@ -6,16 +6,30 @@
 	--color-brand-600: #059669;
 	--color-brand-700: #047857;
 	--color-brand-800: #065f46;
+
+	/* One type system for the site and the app. Manrope (variable, 200-800) for everything
+	 people read; IBM Plex Mono for what the till counts: prices, totals, codes. */
+	--font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+	/* The curves the UI needs: built-in ease-out is too gentle for entrances (these replace
+	 the `ease-out` / `ease-in-out` utilities everywhere, so the whole product moves alike). */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
+
+/* Shape, one scale for the whole product: rounded-lg (8px) for small controls,
+   rounded-xl (12px) for buttons and inputs, rounded-2xl (16px) for cards and sheets,
+   rounded-full for pills and avatars. Nothing between, nothing outside.
+   Duration, the same three steps everywhere: duration-120 (press), duration-200 (hover,
+   small popovers), duration-280 (sheets and modals). Nothing over 300ms. */
 
 html {
 	-webkit-tap-highlight-color: transparent;
-	font-family:
-		system-ui,
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		sans-serif;
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 }
 body {
 	background: #f1f5f9;
