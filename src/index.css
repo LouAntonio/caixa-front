@@ -101,3 +101,24 @@ details[open] > summary::after {
 		transition: none !important;
 	}
 }
+
+/* Sections of the site entering as they are seen: useReveal marks the element before the first
+   paint (nothing flashes) and adds reveal-on when it reaches the viewport. Under reduced motion
+   the element is never marked, and this rule keeps it visible even if some other script did. */
+.reveal {
+	opacity: 0;
+	transform: translateY(0.75rem);
+	transition:
+		opacity 280ms var(--ease-out) var(--reveal-delay, 0ms),
+		transform 280ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal.reveal-on {
+	opacity: 1;
+	transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
+}
