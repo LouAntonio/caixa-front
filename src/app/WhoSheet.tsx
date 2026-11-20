@@ -38,7 +38,7 @@ export function WhoSheet({ team, onClose }: { team: Team; onClose?: () => void }
 		});
 
 	return (
-		<Modal className="fixed inset-0 z-50 overflow-y-auto bg-slate-50" aria-labelledby={titleId}>
+		<Modal className="fixed inset-0 z-50 overflow-y-auto bg-slate-50 animate-window-in" aria-labelledby={titleId}>
 			<div className="mx-auto flex min-h-full max-w-lg flex-col justify-center gap-4 p-5">
 				<h1 id={titleId} className="text-2xl font-extrabold">
 					{chosen ? t.team.codeOf(chosen.name) : t.team.whoTitle}

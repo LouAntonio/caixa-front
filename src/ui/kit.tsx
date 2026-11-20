@@ -24,7 +24,7 @@ export function Button({
 		<button
 			type="button"
 			{...props}
-			className={`${VARIANTS[variant]} ${big ? 'min-h-16 text-xl' : 'min-h-12 text-base'} rounded-xl px-4 font-semibold transition-colors ${className}`}
+			className={`${VARIANTS[variant]} ${big ? 'min-h-16 text-xl' : 'min-h-12 text-base'} rounded-xl px-4 font-semibold transition duration-200 active:duration-120 active:scale-[0.98] ${className}`}
 		/>
 	);
 }
@@ -46,7 +46,7 @@ export function LinkButton({
 			onClick={onClick}
 			target="_blank"
 			rel="noopener noreferrer"
-			className={`${VARIANTS.whatsapp} flex min-h-14 items-center justify-center gap-2 rounded-xl px-4 text-lg font-semibold ${className}`}
+			className={`${VARIANTS.whatsapp} flex min-h-14 items-center justify-center gap-2 rounded-xl px-4 text-lg font-semibold transition duration-200 active:duration-120 active:scale-[0.98] ${className}`}
 		>
 			{children}
 		</a>
@@ -78,7 +78,7 @@ export function Field({
 				id={inputId}
 				aria-invalid={error ? true : undefined}
 				aria-describedby={note ? noteId : undefined}
-				className={`min-h-12 w-full rounded-xl border-2 bg-white px-3 text-lg ${error ? 'border-red-500' : 'border-slate-300'} focus:border-brand-700 focus:outline-none`}
+				className={`min-h-12 w-full rounded-xl border-2 bg-white px-3 text-lg ${error ? 'border-red-500' : 'border-slate-300'} focus:border-brand-700`}
 			/>
 			{note && (
 				<p id={noteId} className={`mt-1 text-sm ${error ? 'font-medium text-red-700' : 'text-slate-600'}`}>
@@ -90,7 +90,7 @@ export function Field({
 }
 
 export function Money({ cents, className = '' }: { cents: number; className?: string }) {
-	return <span className={`tabular-nums ${className}`}>{formatKz(cents)}</span>;
+	return <span className={`font-mono tabular-nums ${className}`}>{formatKz(cents)}</span>;
 }
 
 /** Bottom sheet: slides over the screen, easy to reach with one thumb. */
@@ -118,10 +118,13 @@ export function Sheet({
 		};
 	}, []);
 	return (
-		<div className="fixed inset-0 z-40 flex flex-col justify-end bg-black/50 md:justify-center md:p-6" onClick={onClose}>
+		<div
+			className="fixed inset-0 z-40 flex flex-col justify-end bg-black/50 animate-window-in md:justify-center md:p-6"
+			onClick={onClose}
+		>
 			<Modal
 				aria-label={title}
-				className="mx-auto flex max-h-[92vh] w-full max-w-lg flex-col rounded-t-2xl bg-slate-50 md:max-h-[85vh] md:rounded-2xl"
+				className="mx-auto flex max-h-[92vh] w-full max-w-lg flex-col rounded-t-2xl bg-slate-50 animate-sheet-in md:max-h-[85vh] md:rounded-2xl md:animate-window-in"
 				onClick={(e) => e.stopPropagation()}
 			>
 				<div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
@@ -130,7 +133,7 @@ export function Sheet({
 						type="button"
 						onClick={onClose}
 						aria-label={t.common.close}
-						className="min-h-12 min-w-12 rounded-full text-2xl text-slate-600 active:bg-slate-200"
+						className="min-h-12 min-w-12 rounded-full text-2xl text-slate-600 transition-colors duration-120 active:bg-slate-200"
 					>
 						×
 					</button>

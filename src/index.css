@@ -17,6 +17,27 @@
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+	/* The two durations Tailwind doesn't ship: the press (120ms) and the windows over the app
+	   (280ms); hover and small popovers use the built-in 200ms. Nothing over 300ms. */
+	--duration-120: 120ms;
+	--duration-280: 280ms;
+
+	/* A window over the app enters once: the sheet slides up from the thumb's reach along the
+	   drawer curve, any other window fades in. Entrance only — closing removes it at once. */
+	--animate-sheet-in: sheet-in var(--duration-280) var(--ease-drawer);
+	--animate-window-in: window-in var(--duration-280) var(--ease-out);
+
+	@keyframes sheet-in {
+		from {
+			transform: translateY(100%);
+		}
+	}
+	@keyframes window-in {
+		from {
+			opacity: 0;
+		}
+	}
 }
 
 /* Shape, one scale for the whole product: rounded-lg (8px) for small controls,
@@ -66,7 +87,7 @@ summary::after {
 	border-right: 2px solid #64748b;
 	border-bottom: 2px solid #64748b;
 	transform: translateY(-0.15rem) rotate(45deg);
-	transition: transform 0.15s;
+	transition: transform var(--duration-120) var(--ease-out);
 }
 details[open] > summary::after {
 	transform: translateY(0.15rem) rotate(-135deg);

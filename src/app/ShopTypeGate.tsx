@@ -26,7 +26,7 @@ export function ShopTypeGate() {
 
 	const save = (chosen: string[]) => run(() => store.settings.save({ businessTypes: chosen }));
 	return (
-		<Modal className="fixed inset-0 z-40 overflow-y-auto bg-slate-50" aria-labelledby="shop-type-title">
+		<Modal className="fixed inset-0 z-40 overflow-y-auto bg-slate-50 animate-window-in" aria-labelledby="shop-type-title">
 			<div className="mx-auto flex min-h-full max-w-lg flex-col justify-center gap-4 p-5">
 				<h1 id="shop-type-title" className="text-2xl font-extrabold">
 					{t.shopTypes.question}

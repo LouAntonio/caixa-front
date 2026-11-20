@@ -33,12 +33,15 @@ function ConfirmDialog({
 	cancel.current = onCancel;
 	useEffect(() => registerBackHandler(() => cancel.current()), []);
 	return (
-		<div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-3 sm:items-center" onClick={onCancel}>
+		<div
+			className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-3 animate-window-in sm:items-center"
+			onClick={onCancel}
+		>
 			<Modal
 				role="alertdialog"
 				aria-labelledby={titleId}
 				aria-describedby={message ? messageId : undefined}
-				className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-5 shadow-xl"
+				className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-5 shadow-xl animate-window-in"
 				onClick={(e) => e.stopPropagation()}
 			>
 				<h2 id={titleId} className="text-lg font-bold">

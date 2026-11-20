@@ -30,7 +30,7 @@ export function TermsGate() {
 	};
 
 	return (
-		<Modal className="fixed inset-0 z-40 overflow-y-auto bg-slate-50" aria-labelledby="terms-title">
+		<Modal className="fixed inset-0 z-40 overflow-y-auto bg-slate-50 animate-window-in" aria-labelledby="terms-title">
 			<div className="mx-auto flex min-h-full max-w-lg flex-col justify-center gap-4 p-5">
 				<img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="h-16 w-16" />
 				<h1 id="terms-title" className="text-2xl font-extrabold">
