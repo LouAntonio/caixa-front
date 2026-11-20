@@ -37,7 +37,7 @@ export function SignUp() {
 	if (sent) {
 		return (
 			<AuthCard
-				pageTitle="Criar conta — Caixa"
+				pageTitle="Criar conta · Caixa"
 				title="Confirme o seu e-mail"
 				footer={
 					<>
@@ -55,7 +55,7 @@ export function SignUp() {
 			>
 				<AuthOk
 					title={`Enviamos um link para ${email}`}
-					text="Abra o e-mail e toque no link para ativar a conta. Depois é só entrar — os telemóveis da loja juntam-se todos à mesma conta."
+					text="Abra o e-mail e toque no link para ativar a conta. Depois é só entrar: os telemóveis da loja juntam-se todos à mesma conta."
 				/>
 			</AuthCard>
 		);
@@ -63,7 +63,7 @@ export function SignUp() {
 
 	return (
 		<AuthCard
-			pageTitle="Criar conta — Caixa"
+			pageTitle="Criar conta · Caixa"
 			title="Criar conta"
 			intro="A conta junta os telemóveis da mesma loja e permite repor a app num aparelho novo."
 			footer={

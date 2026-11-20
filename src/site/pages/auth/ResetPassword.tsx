@@ -30,7 +30,7 @@ export function ForgotPassword() {
 	if (sent) {
 		return (
 			<AuthCard
-				pageTitle="Esqueci a palavra-passe — Caixa"
+				pageTitle="Esqueci a palavra-passe · Caixa"
 				title="Verifique o seu e-mail"
 				footer={
 					<>
@@ -52,7 +52,7 @@ export function ForgotPassword() {
 
 	return (
 		<AuthCard
-			pageTitle="Esqueci a palavra-passe — Caixa"
+			pageTitle="Esqueci a palavra-passe · Caixa"
 			title="Esqueci a palavra-passe"
 			intro="Escreva o e-mail da conta: enviamos-lhe um link para escolher uma nova palavra-passe."
 			footer={
@@ -114,7 +114,7 @@ export function ResetPassword() {
 	if (!token) {
 		return (
 			<AuthCard
-				pageTitle="Repor palavra-passe — Caixa"
+				pageTitle="Repor palavra-passe · Caixa"
 				title="Link em falta"
 				intro="Este link chegou incompleto. Peça um novo na página de reposição."
 				footer={
@@ -131,7 +131,7 @@ export function ResetPassword() {
 	if (done) {
 		return (
 			<AuthCard
-				pageTitle="Repor palavra-passe — Caixa"
+				pageTitle="Repor palavra-passe · Caixa"
 				title="Palavra-passe alterada"
 				footer={
 					<Link to="/entrar" className="font-semibold text-brand-700 underline-offset-4 hover:underline">
@@ -146,7 +146,7 @@ export function ResetPassword() {
 
 	return (
 		<AuthCard
-			pageTitle="Repor palavra-passe — Caixa"
+			pageTitle="Repor palavra-passe · Caixa"
 			title="Nova palavra-passe"
 			intro="Escolha uma palavra-passe nova para a sua conta."
 			footer={

@@ -34,7 +34,7 @@ export function SignIn() {
 
 	async function sendMagic() {
 		if (!email.trim()) {
-			setError('Escreva o seu e-mail primeiro — o link vai para lá.');
+			setError('Escreva o seu e-mail primeiro, que o link vai para lá.');
 			return;
 		}
 		setMagicBusy(true);
@@ -66,7 +66,7 @@ export function SignIn() {
 	if (magicSent) {
 		return (
 			<AuthCard
-				pageTitle="Entrar — Caixa"
+				pageTitle="Entrar · Caixa"
 				title="Link enviado"
 				footer={
 					<>
@@ -84,7 +84,7 @@ export function SignIn() {
 			>
 				<AuthOk
 					title={`Enviamos um link para ${email}`}
-					text="Abra o e-mail e toque no link para entrar — é válido durante 15 minutos. Não precisa de palavra-passe."
+					text="Abra o e-mail e toque no link para entrar. Ele é válido durante 15 minutos, e não precisa de palavra-passe."
 				/>
 			</AuthCard>
 		);
@@ -92,7 +92,7 @@ export function SignIn() {
 
 	return (
 		<AuthCard
-			pageTitle="Entrar — Caixa"
+			pageTitle="Entrar · Caixa"
 			title="Entrar"
 			intro="Entre para ver a sua loja, os seus telemóveis e as contas do dia."
 			footer={
@@ -156,7 +156,7 @@ export function SignIn() {
 			<button
 				type="button"
 				onClick={google}
-				className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-6 py-3 font-bold text-slate-700 transition hover:bg-slate-50"
+				className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-6 py-3 font-bold text-slate-700 transition-colors duration-200 hover:bg-slate-50"
 			>
 				{/* The multi-colour G of Google, drawn as paths (no image request). */}
 				<svg className="h-5 w-5" viewBox="0 0 48 48" aria-hidden="true">

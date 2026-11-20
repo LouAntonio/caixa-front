@@ -34,7 +34,7 @@ export function VerifyEmail() {
 	if (!token) {
 		return (
 			<AuthCard
-				pageTitle="Verificar e-mail — Caixa"
+				pageTitle="Verificar e-mail · Caixa"
 				title="Link em falta"
 				intro="Este link chegou incompleto. Peça um novo ao entrar ou ao criar conta."
 				footer={
@@ -50,7 +50,7 @@ export function VerifyEmail() {
 
 	return (
 		<AuthCard
-			pageTitle="Verificar e-mail — Caixa"
+			pageTitle="Verificar e-mail · Caixa"
 			title="A confirmar o seu e-mail"
 			footer={
 				state === 'error' ? (
@@ -108,7 +108,7 @@ export function MagicLink() {
 	if (!token) {
 		return (
 			<AuthCard
-				pageTitle="Entrar por link — Caixa"
+				pageTitle="Entrar por link · Caixa"
 				title="Link em falta"
 				intro="Este link chegou incompleto. Peça um novo na página de entrada."
 				footer={
@@ -124,7 +124,7 @@ export function MagicLink() {
 
 	return (
 		<AuthCard
-			pageTitle="Entrar por link — Caixa"
+			pageTitle="Entrar por link · Caixa"
 			title="A entrar"
 			footer={
 				state === 'error' ? (

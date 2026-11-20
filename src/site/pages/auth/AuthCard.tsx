@@ -40,7 +40,7 @@ export function AuthCard({
 
 /** The form fields share the same look as the contact form. */
 export const field =
-	'min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none';
+	'min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-brand-700';
 
 /** The full-width solid button of the auth forms. */
 export function AuthSubmit({ busy, children }: { busy: boolean; children: ReactNode }) {
@@ -48,7 +48,7 @@ export function AuthSubmit({ busy, children }: { busy: boolean; children: ReactN
 		<button
 			type="submit"
 			disabled={busy}
-			className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-700 px-6 py-3 font-bold text-white transition hover:bg-brand-800 disabled:opacity-60"
+			className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-700 px-6 py-3 font-bold text-white transition-colors duration-200 hover:bg-brand-800 disabled:opacity-60"
 		>
 			{busy ? 'Aguarde…' : children}
 		</button>

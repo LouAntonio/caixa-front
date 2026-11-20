@@ -38,7 +38,7 @@ export function Account() {
 
 	if (me === 'loading') {
 		return (
-			<AuthCard pageTitle="Conta — Caixa" title="A carregar">
+			<AuthCard pageTitle="Conta · Caixa" title="A carregar">
 				<p className="py-4 text-center text-slate-600" role="status">
 					A verificar a sessão…
 				</p>
@@ -49,7 +49,7 @@ export function Account() {
 	if (me === null) {
 		return (
 			<AuthCard
-				pageTitle="Conta — Caixa"
+				pageTitle="Conta · Caixa"
 				title="Não está a entrar"
 				intro="Para ver a conta, entre primeiro com o seu e-mail."
 				footer={
@@ -65,19 +65,19 @@ export function Account() {
 
 	return (
 		<AuthCard
-			pageTitle="Conta — Caixa"
+			pageTitle="Conta · Caixa"
 			title="A sua conta"
 			intro="A conta junta os telemóveis da sua loja e permite repor a app num aparelho novo."
 			footer={
 				<Link to="/funcionalidades" className="font-semibold text-brand-700 underline-offset-4 hover:underline">
-					Ver o que a app faz
+					Ver todas as funcionalidades
 				</Link>
 			}
 		>
 			<div className="grid gap-5">
 				<div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
 					<p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Nome</p>
-					<p className="mt-1 font-bold text-slate-900">{me.name || '—'}</p>
+					<p className="mt-1 font-bold text-slate-900">{me.name || 'Sem nome'}</p>
 					<p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">E-mail</p>
 					<p className="mt-1 font-bold text-slate-900">{me.email}</p>
 				</div>
@@ -95,7 +95,7 @@ export function Account() {
 
 				<a
 					href={`${import.meta.env.BASE_URL}app/`}
-					className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 font-bold text-white transition hover:bg-brand-800"
+					className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 font-bold text-white transition-colors duration-200 hover:bg-brand-800"
 				>
 					Abrir a app
 				</a>
@@ -103,7 +103,7 @@ export function Account() {
 					type="button"
 					onClick={signOut}
 					disabled={signingOut}
-					className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+					className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 font-bold text-slate-700 transition-colors duration-200 hover:bg-slate-50 disabled:opacity-60"
 				>
 					{signingOut ? 'A sair…' : 'Terminar sessão'}
 				</button>

@@ -35,7 +35,8 @@ const nav = async (tab) => {
 	await link.waitFor();
 	// The app marks the current tab with aria-current as soon as the screen is the one shown.
 	await page.waitForFunction(
-		(name) => [...document.querySelectorAll('nav a')].some((a) => a.textContent?.includes(name) && a.getAttribute('aria-current') === 'page'),
+		(name) =>
+			[...document.querySelectorAll('nav a')].some((a) => a.textContent?.includes(name) && a.getAttribute('aria-current') === 'page'),
 		tab,
 	);
 };
