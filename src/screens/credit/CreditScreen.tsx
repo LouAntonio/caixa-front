@@ -91,26 +91,30 @@ export default function CreditScreen() {
 						>
 							<div className="min-w-0 flex-1">
 								<p className="truncate text-lg font-semibold">{b.customer.name}</p>
-								{b.balanceCents > 0 ? (
-									<>
-										<span
-											className={`mt-1 inline-block rounded-full px-2 py-0.5 text-sm font-semibold ${dueBadge(b)?.className ?? ''}`}
-										>
-											{dueBadge(b)?.text}
-										</span>
-										{poorPayers.has(b.customer.id) && (
-											<span className="ml-1 text-sm font-semibold text-red-700">{t.punctuality.verdict.poor}</span>
+								<div className="mt-1 flex items-center justify-between gap-2">
+									<div className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5">
+										{b.balanceCents > 0 ? (
+											<>
+												<span
+													className={`inline-block rounded-full px-2 py-0.5 text-sm font-semibold ${dueBadge(b)?.className ?? ''}`}
+												>
+													{dueBadge(b)?.text}
+												</span>
+												{poorPayers.has(b.customer.id) && (
+													<span className="text-sm font-semibold text-red-700">{t.punctuality.verdict.poor}</span>
+												)}
+											</>
+										) : b.balanceCents < 0 ? (
+											<span className="text-sm font-semibold text-brand-700">
+												{t.credit.inFavourShort(formatKz(-b.balanceCents))}
+											</span>
+										) : (
+											<span className="text-sm text-slate-600">{t.credit.settled}</span>
 										)}
-									</>
-								) : b.balanceCents < 0 ? (
-									<span className="text-sm font-semibold text-brand-700">
-										{t.credit.inFavourShort(formatKz(-b.balanceCents))}
-									</span>
-								) : (
-									<span className="text-sm text-slate-600">{t.credit.settled}</span>
-								)}
+									</div>
+									{b.balanceCents > 0 && <Money cents={b.balanceCents} className="shrink-0 text-xl font-bold" />}
+								</div>
 							</div>
-							{b.balanceCents > 0 && <Money cents={b.balanceCents} className="text-xl font-bold" />}
 						</button>
 						{b.remind && (
 							<a
