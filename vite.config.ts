@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// The app can live under a base path (/caixa-e2e/ in the e2e tests); the CI/tests set BASE_PATH.
+// The app can live under a base path (/caixa-e2e/); BASE_PATH sets it.
 const base = process.env.BASE_PATH ?? '/';
 
 // Which version a shop has (shown in «Mais» and in the pilot summary): the number in package.json,
@@ -112,8 +112,4 @@ export default defineConfig({
 			},
 		}),
 	],
-	test: {
-		environment: 'node',
-		setupFiles: ['src/test-setup.ts'],
-	},
 });

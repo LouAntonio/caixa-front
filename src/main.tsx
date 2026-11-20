@@ -26,7 +26,7 @@ const queryClient = new QueryClient({
 	defaultOptions: { queries: { retry: 1, staleTime: 30_000, refetchOnWindowFocus: false } },
 });
 
-// The site and GitHub Pages (tests) can live under a base path (/caixa-e2e/); both routers must
+// The site can live under a base path (/caixa-e2e/); both routers must
 // strip it before matching ("/caixa-e2e/app/" → "/app/").
 const base = import.meta.env.BASE_URL;
 const basename = base === '/' ? undefined : base.replace(/\/+$/, '');

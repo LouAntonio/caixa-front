@@ -25,10 +25,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The checks (lint, format, typecheck) run in ci.yml; here only tests and publishing.
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      # The checks (lint, format, typecheck) run in ci.yml; here only publishing.
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

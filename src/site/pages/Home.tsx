@@ -16,7 +16,7 @@ import { APP_HREF, AppLink, EndBand, Section, Shot, container, textLink, usePage
 const STEPS = [
 	{
 		title: 'Abre a app',
-		text: 'No telemóvel, no navegador. A demonstração abre já; para sincronizar, crie a sua conta.',
+		text: 'No telemóvel, no navegador. A demonstração abre já; para sincronizar, crie a sua conta para o app abrir e sincronizar.',
 	},
 	{
 		title: 'Regista as vendas',
@@ -216,8 +216,8 @@ export function Home() {
 			</section>
 
 			<EndBand
-				title="Experimente a app primeiro"
-				text="A demonstração abre num toque, sem conta, com uma loja de exemplo pronta a vender."
+				title="O shop começa com a sua conta"
+				text="A demonstração abre num toque, traga a sua conta — o app abrir-se-á com o shop."
 				cta={{ to: APP_HREF, label: 'Abrir a app' }}
 			/>
 		</>

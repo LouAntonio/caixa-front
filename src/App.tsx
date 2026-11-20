@@ -3,6 +3,7 @@ import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useTeam } from './app/team';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useApp } from './app/context';
+import { useSession } from './app/session';
 import { creditAlerts } from './domain/credit';
 import { t } from './i18n/pt-AO';
 import { SellScreen } from './screens/sell/SellScreen';
@@ -38,6 +39,13 @@ function readTab(pathname: string): Tab {
 export function App() {
 	const { mode, toast, store } = useApp();
 	const team = useTeam();
+	// The real shop is for signed-in users: when the server answers «anonymous»,
+	// the sign-in pages of the site take over. Checking/offline keep the app open
+	// (offline-first: the shop keeps working with the phone's own data).
+	const session = useSession();
+	useEffect(() => {
+		if (session.status === 'anonymous') window.location.assign('/entrar');
+	}, [session.status]);
 	// Red number on "Clientes": customers who are late or must pay today.
 	const urgent = useLiveQuery(async () => creditAlerts(await store.credit.book()).urgentCount, [store]) ?? 0;
 	const { pathname } = useLocation();
