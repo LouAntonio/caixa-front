@@ -249,12 +249,12 @@ export function SellScreen() {
 									className={`relative flex min-h-24 w-full flex-col justify-between rounded-xl border-2 bg-white p-3 text-left active:bg-brand-50 ${inCart ? 'border-brand-600' : 'border-transparent'} shadow-sm`}
 								>
 									<span className="line-clamp-2 pr-6 text-base leading-snug font-semibold">{p.name}</span>
-									<span className="mt-1 flex items-end justify-between gap-1">
-										<span className="text-lg font-bold text-brand-800 tabular-nums">
+									<span className="mt-1 block">
+										<span className="block font-mono text-lg font-semibold text-brand-800 tabular-nums">
 											{p.soldBy === 'weight' ? t.weight.perKg(formatKz(p.priceCents)) : formatKz(p.priceCents)}
 										</span>
 										<span
-											className={`text-xs ${p.stock <= 0 ? 'font-bold text-red-700' : low ? 'font-semibold text-amber-700' : 'text-slate-600'}`}
+											className={`mt-0.5 block text-xs ${p.stock <= 0 ? 'font-bold text-red-700' : low ? 'font-semibold text-amber-700' : 'text-slate-600'}`}
 										>
 											{p.stock <= 0 ? t.sell.outOfStock : t.sell.stockLeft(formatQuantity(p.stock, p.soldBy))}
 										</span>
