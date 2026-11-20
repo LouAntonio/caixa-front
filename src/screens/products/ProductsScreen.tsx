@@ -5,6 +5,7 @@ import { t } from '../../i18n/pt-AO';
 import { formatQuantity } from '../../domain/quantity';
 import { formatKz } from '../../lib/money';
 import { Button, Empty, normalise, Skeleton } from '../../ui/kit';
+import { ICON, LineIcon } from '../../ui/icons';
 import { ProductSheet } from './ProductSheet';
 import { LabelsSheet } from './LabelsSheet';
 import { ImportProductsSheet } from './ImportProductsSheet';
@@ -104,16 +105,36 @@ function ProductsList({ readOnly = false }: { readOnly?: boolean }) {
 			{readOnly && <p className="mb-3 text-sm text-slate-600">{t.team.productsReadOnly}</p>}
 			{!readOnly && products && products.length > 0 && (
 				<div className="mb-3 grid grid-cols-2 gap-2">
-					<Button variant="secondary" className="px-2 text-sm leading-tight" onClick={() => setInsights(true)}>
+					<Button
+						variant="secondary"
+						className="flex items-center justify-center gap-2 px-2 text-sm leading-tight"
+						onClick={() => setInsights(true)}
+					>
+						<LineIcon d={ICON.chart} className="h-5 w-5 text-brand-700" />
 						{t.stockInsights.open}
 					</Button>
-					<Button variant="secondary" className="px-2 text-sm leading-tight" onClick={() => setCounting(true)}>
+					<Button
+						variant="secondary"
+						className="flex items-center justify-center gap-2 px-2 text-sm leading-tight"
+						onClick={() => setCounting(true)}
+					>
+						<LineIcon d={ICON.search} className="h-5 w-5 text-brand-700" />
 						{inCount > 0 ? t.stockCount.resume(inCount) : t.stockCount.open}
 					</Button>
-					<Button variant="secondary" className="px-2 text-sm leading-tight" onClick={() => setImporting(true)}>
+					<Button
+						variant="secondary"
+						className="flex items-center justify-center gap-2 px-2 text-sm leading-tight"
+						onClick={() => setImporting(true)}
+					>
+						<LineIcon d={ICON.sync} className="h-5 w-5 text-brand-700" />
 						{t.importProducts.open}
 					</Button>
-					<Button variant="secondary" className="px-2 text-sm leading-tight" onClick={() => setLabels(true)}>
+					<Button
+						variant="secondary"
+						className="flex items-center justify-center gap-2 px-2 text-sm leading-tight"
+						onClick={() => setLabels(true)}
+					>
+						<LineIcon d={ICON.file} className="h-5 w-5 text-brand-700" />
 						{t.labels.open}
 					</Button>
 				</div>
@@ -150,8 +171,10 @@ function ProductsList({ readOnly = false }: { readOnly?: boolean }) {
 							>
 								<div className="min-w-0 flex-1">
 									<p className="truncate text-base font-semibold">{p.name}</p>
-									<span className="text-slate-600 tabular-nums">
-										{p.soldBy === 'weight' ? t.weight.perKg(formatKz(p.priceCents)) : formatKz(p.priceCents)}
+									<span className="text-slate-600">
+										<span className="font-mono tabular-nums">
+											{p.soldBy === 'weight' ? t.weight.perKg(formatKz(p.priceCents)) : formatKz(p.priceCents)}
+										</span>
 										{p.category && <span className="text-slate-500"> · {p.subcategory ?? p.category}</span>}
 									</span>
 								</div>
