@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import { registerBackHandler } from './back';
 import { Modal } from './modal';
+import { ICON, LineIcon } from './icons';
 import { formatKz } from '../lib/money';
 import { t } from '../i18n/pt-AO';
 
@@ -149,10 +150,17 @@ export function Sheet({
 	);
 }
 
+/**
+ * Nothing here yet: the product's own receipt drawn small over a green tile, the message in
+ * dark slate (a state, not a hint), and the actions underneath as they are anywhere else.
+ */
 export function Empty({ children, action }: { children: ReactNode; action?: ReactNode }) {
 	return (
-		<div className="mx-4 my-8 rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-center text-slate-600">
-			<p className="text-base">{children}</p>
+		<div className="mx-4 my-8 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+			<span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+				<LineIcon d={ICON.receipt} className="h-6 w-6" />
+			</span>
+			<p className="text-base font-semibold text-slate-700">{children}</p>
 			{action && <div className="mt-4">{action}</div>}
 		</div>
 	);
