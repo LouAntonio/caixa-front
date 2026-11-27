@@ -4,7 +4,6 @@ import { useTeam } from './app/team';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useApp } from './app/context';
 import { useSession } from './app/session';
-import { useScrollToTop } from './app/scroll';
 import { creditAlerts } from './domain/credit';
 import { t } from './i18n/pt-AO';
 import { SellScreen } from './screens/sell/SellScreen';
@@ -53,7 +52,9 @@ export function App() {
 	const tab = readTab(pathname);
 
 	// Each tab opens at the top of the page (what the buttons always did).
-	useScrollToTop([tab]);
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [tab]);
 
 	return (
 		<div
