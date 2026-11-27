@@ -5,4 +5,8 @@ import { createAuthClient } from 'better-auth/react';
  * server (see docs/SERVIDOR.md), so cookies are first-party and the browser's own policy
  * (`connect-src 'self'`) is what allows the requests.
  */
-export const authClient = createAuthClient();
+import { API_BASE } from '../lib/api';
+
+export const authClient = createAuthClient({
+	baseURL: `${API_BASE}/api/auth`,
+});

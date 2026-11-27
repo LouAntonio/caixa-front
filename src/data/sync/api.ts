@@ -19,14 +19,18 @@ export class ApiError extends Error {
 /** True when the request never reached the server (no network, API down): not an error to show. */
 export const isOfflineError = (err: unknown): boolean => err instanceof TypeError || (err instanceof ApiError && err.status === 0);
 
+import { apiUrl } from '../../lib/api';
+import { getStoredToken } from '../auth';
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
 	let res: Response;
+	const token = getStoredToken();
 	try {
-		res = await fetch(`${import.meta.env.BASE_URL}api${path}`, {
-			credentials: 'same-origin',
+		res = await fetch(apiUrl(path), {
 			...init,
 			headers: {
 				...(init?.body ? { 'Content-Type': 'application/json' } : {}),
+				...(token ? { Authorization: `Bearer ${token}` } : {}),
 				...init?.headers,
 			},
 		});

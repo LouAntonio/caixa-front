@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { APP_HREF } from '../../ui';
+import { apiUrl } from '../../../lib/api';
+import { signIn as signInApi } from '../../../data/auth';
 import { authClient } from '../../auth-client';
 import { AuthCard, AuthError, AuthOk, AuthSubmit, field } from './AuthCard';
 
@@ -22,12 +24,14 @@ export function SignIn() {
 		e.preventDefault();
 		setBusy(true);
 		setError('');
-		const { error: err } = await authClient.signIn.email({ email, password, rememberMe: true });
-		setBusy(false);
-		if (err) {
-			setError(err.message ?? 'Não foi possível entrar. Verifique o e-mail e a palavra-passe.');
+		try {
+			await signInApi(email, password);
+		} catch (err) {
+			setBusy(false);
+			setError((err as Error)?.message ?? 'Não foi possível entrar. Verifique o e-mail e a palavra-passe.');
 			return;
 		}
+		setBusy(false);
 		// Into the app: a full load (its tree has its own router, and the shop opens on the phone).
 		window.location.assign(APP_HREF);
 	}
@@ -40,7 +44,7 @@ export function SignIn() {
 		setMagicBusy(true);
 		setError('');
 		try {
-			const res = await fetch(`${import.meta.env.BASE_URL}api/auth/magic-link/request`, {
+			const res = await fetch(apiUrl('/auth/magic-link/request'), {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ email: email.trim() }),

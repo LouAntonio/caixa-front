@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authClient } from '../../auth-client';
+import { getSession, signOut as signOutApi } from '../../../data/auth';
 import { AuthCard, AuthOk } from './AuthCard';
 
 type Me = { id: string; email: string; name: string; emailVerified: boolean };
@@ -17,9 +17,9 @@ export function Account() {
 	useEffect(() => {
 		let live = true;
 		void (async () => {
-			const { data } = await authClient.getSession();
+			const u = await getSession();
 			if (!live) return;
-			setMe(data?.user ? (data.user as Me) : null);
+			setMe(u ? (u as Me) : null);
 		})();
 		return () => {
 			live = false;
@@ -29,7 +29,7 @@ export function Account() {
 	async function signOut() {
 		setSigningOut(true);
 		try {
-			await fetch(`${import.meta.env.BASE_URL}api/auth/sign-out`, { method: 'POST' });
+			await signOutApi();
 		} finally {
 			navigate('/', { replace: true });
 			window.location.reload();

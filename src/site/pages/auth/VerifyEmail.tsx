@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { APP_HREF } from '../../ui';
+import { apiUrl } from '../../../lib/api';
+import { storeToken } from '../../../data/auth';
 import { authClient } from '../../auth-client';
 import { AuthCard, AuthError, AuthOk } from './AuthCard';
 
@@ -87,7 +89,7 @@ export function MagicLink() {
 		started.current = true;
 		void (async () => {
 			try {
-				const res = await fetch(`${import.meta.env.BASE_URL}api/auth/magic-link/verify`, {
+				const res = await fetch(apiUrl('/auth/magic-link/verify'), {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
 					body: JSON.stringify({ token }),
@@ -96,7 +98,9 @@ export function MagicLink() {
 					const body = (await res.json().catch(() => null)) as { message?: string } | null;
 					throw new Error(body?.message ?? 'O link não é válido ou expirou.');
 				}
-				// The cookie arrived with the answer; into the app (its tree has its own router).
+				const data = (await res.json().catch(() => null)) as { sessionToken?: string } | null;
+				if (data?.sessionToken) storeToken(data.sessionToken);
+				// The session token is now stored; into the app (its tree has its own router).
 				window.location.assign(APP_HREF);
 			} catch (err) {
 				setError(err instanceof Error ? err.message : 'Não foi possível entrar com este link.');

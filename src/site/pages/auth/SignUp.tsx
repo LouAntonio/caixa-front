@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authClient } from '../../auth-client';
+import { signUp as signUpApi } from '../../../data/auth';
 import { AuthCard, AuthError, AuthOk, AuthSubmit, field } from './AuthCard';
 
 /**
@@ -20,17 +20,14 @@ export function SignUp() {
 		e.preventDefault();
 		setBusy(true);
 		setError('');
-		const { error: err } = await authClient.signUp.email({
-			name: name.trim(),
-			email,
-			password,
-			callbackURL: `${import.meta.env.BASE_URL}app/`,
-		});
-		setBusy(false);
-		if (err) {
-			setError(err.message ?? 'Não foi possível criar a conta. Tente outra vez.');
+		try {
+			await signUpApi(email, password, name.trim());
+		} catch (err) {
+			setBusy(false);
+			setError((err as Error)?.message ?? 'Não foi possível criar a conta. Tente outra vez.');
 			return;
 		}
+		setBusy(false);
 		setSent(true);
 	}
 

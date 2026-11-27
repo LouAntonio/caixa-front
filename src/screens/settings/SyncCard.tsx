@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useApp } from '../../app/context';
 import { useOptionalSession } from '../../app/session';
 import { subscribeSync, syncEngine, type SyncState } from '../../data/sync/engine';
+import { signOut as signOutApi } from '../../data/auth';
 import { t } from '../../i18n/pt-AO';
 import { formatDateTime } from '../../lib/dates';
 import { Button, Card } from '../../ui/kit';
@@ -51,7 +52,7 @@ export function SyncCard() {
 
 	async function signOut() {
 		try {
-			await fetch(`${import.meta.env.BASE_URL}api/auth/sign-out`, { method: 'POST' });
+			await signOutApi();
 		} finally {
 			window.location.reload();
 		}
